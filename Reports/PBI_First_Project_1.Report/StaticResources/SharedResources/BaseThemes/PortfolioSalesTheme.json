@@ -1,0 +1,107 @@
+{
+  "name": "PortfolioSalesTheme",
+  "dataColors": [
+    "#0F4C81",
+    "#1B6CA8",
+    "#00A896",
+    "#02C39A",
+    "#F0A202",
+    "#E76F51",
+    "#264653",
+    "#2A9D8F",
+    "#E9C46A",
+    "#F4A261"
+  ],
+  "foreground": "#1A1A2E",
+  "foregroundNeutralSecondary": "#4A4A68",
+  "foregroundNeutralTertiary": "#8B8BA7",
+  "foregroundNeutralLight": "#A0A0B8",
+  "background": "#FFFFFF",
+  "backgroundLight": "#F5F7FA",
+  "backgroundNeutral": "#E8ECF1",
+  "backgroundDark": "#0F4C81",
+  "tableAccent": "#0F4C81",
+  "shapeStroke": "#D0D5DD",
+  "disabledText": "#B0B0C0",
+  "good": "#02C39A",
+  "neutral": "#F0A202",
+  "bad": "#E76F51",
+  "maximum": "#0F4C81",
+  "center": "#00A896",
+  "minimum": "#E76F51",
+  "null": "#A0A0B8",
+  "textClasses": {
+    "callout": {
+      "fontSize": 28,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#0F4C81"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1A1A2E"
+    },
+    "header": {
+      "fontSize": 12,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#4A4A68"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#4A4A68"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "solid": {
+              "color": "#FFFFFF"
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E8ECF1"
+              }
+            },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "background": [
+          {
+            "solid": {
+              "color": "#F8FAFC"
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#0F4C81"
+              }
+            },
+            "radius": 8,
+            "width": 1.5
+          }
+        ]
+      }
+    }
+  }
+}

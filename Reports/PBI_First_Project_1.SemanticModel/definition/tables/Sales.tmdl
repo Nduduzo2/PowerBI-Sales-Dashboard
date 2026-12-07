@@ -1,0 +1,174 @@
+table Sales
+	lineageTag: 6c256627-a1d3-436a-98f1-2cc7ad128471
+
+	measure 'Total Revenue' = SUM(Sales[Revenue_ZAR])
+		formatString: 0
+		lineageTag: d3f77d6d-1813-4503-9872-b28881591ba1
+
+	measure 'Total Profit' = SUM(Sales[Profit_ZAR])
+		formatString: 0
+		lineageTag: 7d0b5214-f877-40fd-a604-915e66bab5e0
+
+	measure 'Total Orders' = DISTINCTCOUNT(Sales[OrderID])
+		formatString: 0
+		lineageTag: 83faf86d-b1df-4904-82e6-c0dc342f1c29
+
+	measure 'Total Units Sold' = SUM(Sales[Quantity])
+		formatString: 0
+		lineageTag: 0da620bb-dd9a-424d-b8dc-f74bf6b23edd
+
+	measure 'Total Cost' = SUMX(Sales, Sales[Quantity]*Sales[UnitCost_ZAR])
+		formatString: 0
+		lineageTag: 99adb17c-8fd9-42da-9a3b-25fcffd6f786
+
+	measure 'Profit Margin' = DIVIDE([Total Profit],[Total Revenue],0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 817bd3d0-74e5-48c8-9be0-2c101f105780
+
+	measure 'Previous Month Revenue' =
+			
+			CALCULATE(
+			    [Total Revenue],
+			    DATEADD(DateTable[Date], -1, MONTH)
+			)
+		formatString: 0
+		lineageTag: 1919626b-ee0f-4356-8896-a35afabaab9b
+
+	measure 'MoM Growth %' =
+			
+			DIVIDE(
+			    [Total Revenue] - [Previous Month Revenue],
+			    [Previous Month Revenue],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: cf090ca5-62bc-47e4-87ed-0775650a4dcd
+
+	column OrderID
+		dataType: string
+		lineageTag: 0cc45334-0441-4c6e-a001-df91e4ddaa09
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 54b29e49-318a-454d-9ea1-24d599db941a
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ProductID
+		dataType: string
+		lineageTag: 6ada2db1-e13e-4abf-bf1b-068d26092a7f
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: df09f119-faec-4ab1-acb7-68a4bccb83ee
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 1edbfa43-0adc-4dee-a964-0188a53d0fd5
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d3dafc5a-8bae-4273-8f6c-87bb05b23683
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 3e8d9bac-1196-414b-9273-a402eb1a7643
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Salesperson
+		dataType: string
+		lineageTag: 22b0b989-9d91-4637-a3ed-3300bb7651d2
+		summarizeBy: none
+		sourceColumn: Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: f98b66d3-3c20-4c0f-b784-3438d4fe761d
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice_ZAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 97726f3b-1cfe-49f4-8270-18dff3dafee9
+		summarizeBy: sum
+		sourceColumn: UnitPrice_ZAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost_ZAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 81469e87-4cf0-4237-ab31-7be5a7becbcc
+		summarizeBy: sum
+		sourceColumn: UnitCost_ZAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Revenue_ZAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 5a65018a-7af0-415f-97c5-ef8755b8e37b
+		summarizeBy: sum
+		sourceColumn: Revenue_ZAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit_ZAR
+		dataType: int64
+		formatString: 0
+		lineageTag: d6803309-d6cd-4459-86cf-be782f5a6ccc
+		summarizeBy: sum
+		sourceColumn: Profit_ZAR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\mlaba\Downloads\PowerBI_Practice_Sales_Data.xlsx"), null, true),
+				    Sales_Sheet = Source{[Item="Sales",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sales_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"OrderID", type text}, {"OrderDate", type date}, {"ProductID", type text}, {"Product", type text}, {"Category", type text}, {"Region", type text}, {"City", type text}, {"Salesperson", type text}, {"Quantity", Int64.Type}, {"UnitPrice_ZAR", Int64.Type}, {"UnitCost_ZAR", Int64.Type}, {"Revenue_ZAR", Int64.Type}, {"Profit_ZAR", Int64.Type}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"OrderID"})
+				in
+				    #"Removed Duplicates"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

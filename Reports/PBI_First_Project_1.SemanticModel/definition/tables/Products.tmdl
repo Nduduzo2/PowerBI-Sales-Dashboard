@@ -1,0 +1,64 @@
+table Products
+	lineageTag: 0e8a53cc-fbe8-45b4-b8ac-8353eaf3b5cc
+
+	measure 'Average Order Value' = DIVIDE([Total Revenue],[Total Orders],0)
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: dbd18d42-c8af-40da-97dd-f37bae44cfaf
+
+	column ProductID
+		dataType: string
+		lineageTag: ae8f36c3-be72-4d4e-bead-ffcd33ff49b3
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: 1e5534d6-2e0e-4208-ac6f-4f39d6ca776a
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: f9d8eb46-e8f3-45d2-8f21-a1a43976bd96
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice_ZAR
+		dataType: int64
+		formatString: 0
+		lineageTag: fe4a5831-bfed-42d6-be1a-fde39fb4b302
+		summarizeBy: none
+		sourceColumn: UnitPrice_ZAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost_ZAR
+		dataType: int64
+		formatString: 0
+		lineageTag: 570e32c6-776f-479b-968d-c535168edd2c
+		summarizeBy: none
+		sourceColumn: UnitCost_ZAR
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Products = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\mlaba\Downloads\PowerBI_Practice_Sales_Data.xlsx"), null, true),
+				    Products_Sheet = Source{[Item="Products",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Products_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductID", type text}, {"Product", type text}, {"Category", type text}, {"UnitPrice_ZAR", Int64.Type}, {"UnitCost_ZAR", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

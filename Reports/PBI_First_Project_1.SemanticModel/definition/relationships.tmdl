@@ -1,0 +1,8 @@
+relationship AutoDetected_1155f0ce-4522-4f2d-8206-b9613ca3f5c7
+	fromColumn: Sales.ProductID
+	toColumn: Products.ProductID
+
+relationship 17aeb51b-f1ec-4fe4-2495-df131f1eea7a
+	fromColumn: Sales.OrderDate
+	toColumn: DateTable.Date
+
